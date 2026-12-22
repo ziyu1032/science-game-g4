@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>🔬 科学闯关大冒险 · 四年级上册科学</title>
 <style>
 :root{
@@ -39,7 +39,8 @@ body{
   background:conic-gradient(from 225deg,#ff8a8a,#ffd36e,#8ce99a,#74c0fc,#b197fc,#ff8a8a,transparent 0 90deg);
   -webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%);opacity:.35}
 
-.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:18px 16px 60px}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;
+  padding:18px 16px calc(60px + env(safe-area-inset-bottom))}
 
 /* ===== 顶部 ===== */
 header{
@@ -134,8 +135,9 @@ h1 .rocket{display:inline-block;animation:bob 3s ease-in-out infinite}
 .judge-btns{display:flex;gap:16px;flex-wrap:wrap}
 .judge-btns .opt{flex:1;min-width:160px;justify-content:center;font-size:20px}
 .judge-btns .opt .key{width:auto;height:auto;background:none;color:inherit;font-size:26px}
-.fills{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:18px;line-height:2.2}
-.fill-in{width:130px;border:none;border-bottom:3px solid #f0a04b;background:#fff8ef;border-radius:8px 8px 0 0;
+.fills{font-size:18px;line-height:2.6;word-break:break-word}
+.fill-in{display:inline-block;vertical-align:middle;width:130px;max-width:96%;margin:0 4px;
+  border:none;border-bottom:3px solid #f0a04b;background:#fff8ef;border-radius:8px 8px 0 0;
   padding:6px 10px;font-size:17px;font-family:inherit;color:var(--ink);outline:none;text-align:center}
 .fill-in:focus{background:#fff1dd;border-bottom-color:var(--orange)}
 .fill-in.ok{border-bottom-color:var(--ok);background:#eafbf2}
@@ -213,9 +215,28 @@ h1 .rocket{display:inline-block;animation:bob 3s ease-in-out infinite}
 .switch-sub .btn{margin:6px 4px 0}
 .switch-sub .sub-title{color:#c1630e;font-weight:bold;font-size:14px}
 
+/* ===== 平板（iPad / iPad mini，竖屏与横屏） ===== */
+@media(min-width:601px) and (max-width:1024px){
+  .wrap{padding:16px 20px calc(60px + env(safe-area-inset-bottom))}
+  h1{font-size:28px}
+  .unit{padding:18px 20px}
+  .levels{gap:12px}
+  .level{width:120px;height:124px}
+  .level .lv-emoji{font-size:38px}
+  .play-head{padding:12px 16px}
+  .card{padding:20px 22px}
+  .qtext{font-size:21px}
+  .opt{font-size:17px;padding:14px 16px}
+  .judge-btns .opt{min-width:180px;font-size:21px}
+  .fills{font-size:19px}
+  .fill-in{width:150px;font-size:18px}
+  .intro-card{padding:28px 34px}
+  .switch-card{max-width:560px}
+  .btn{padding:13px 24px;font-size:17px}
+}
 @media(max-width:600px){
   html{-webkit-text-size-adjust:100%}
-  .wrap{padding:12px 10px 48px}
+  .wrap{padding:12px 10px calc(48px + env(safe-area-inset-bottom))}
   header{padding:14px 16px;border-radius:22px}
   h1{font-size:22px}.sub{font-size:12px}
   .badge{font-size:13px;padding:6px 12px}
@@ -232,8 +253,8 @@ h1 .rocket{display:inline-block;animation:bob 3s ease-in-out infinite}
   .opt{font-size:15px;padding:12px;min-height:48px}
   .judge-btns{gap:10px}
   .judge-btns .opt{min-width:120px;font-size:18px}
-  .fills{font-size:16px;gap:8px}
-  .fill-in{width:96px;font-size:17px;padding:6px}
+  .fills{font-size:16px;line-height:2.5}
+  .fill-in{width:96px;font-size:17px;padding:6px;margin:0 2px}
   .btn{padding:11px 16px;font-size:15px}
   .btn.sm{padding:9px 12px;font-size:13px}
   .feedback,.why-box,.point-box,.hint-box{padding:12px}
