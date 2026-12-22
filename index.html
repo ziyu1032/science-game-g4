@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔬 科学闯关大冒险 · 四年级上册科学</title>
+<style>
+:root{
+  --blue:#37b9f4; --orange:#ff8a4c; --purple:#a56bff;
+  --ink:#243b53; --muted:#6b7f95; --paper:#fffdf7;
+  --ok:#2fbf71; --no:#ff5d6c; --gold:#ffc531; --hl:#ff4d8d;
+  --shadow:0 10px 30px rgba(37,92,145,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  font-family:"Comic Sans MS","微软雅黑","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:linear-gradient(160deg,#cdeaff 0%,#e8f6ff 35%,#fff4e6 70%,#ffe8f2 100%);
+  background-attachment:fixed;overflow-x:hidden;
+}
+/* ===== 背景装饰：云、彩虹、漂浮物 ===== */
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.cloud{position:absolute;background:#fff;border-radius:100px;opacity:.7;filter:blur(1px)}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.c1{width:170px;height:48px;top:7%;left:-180px;animation:drift 44s linear infinite}
+.c1::before{width:70px;height:70px;top:-33px;left:28px}
+.c1::after{width:52px;height:52px;top:-22px;left:86px}
+.c2{width:120px;height:36px;top:24%;left:-130px;animation:drift 58s linear infinite 7s;opacity:.55}
+.c2::before{width:54px;height:54px;top:-26px;left:20px}
+.c2::after{width:40px;height:40px;top:-18px;left:64px}
+.c3{width:200px;height:54px;top:64%;left:-210px;animation:drift 52s linear infinite 18s;opacity:.5}
+.c3::before{width:80px;height:80px;top:-36px;left:36px}
+.c3::after{width:60px;height:60px;top:-26px;left:102px}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 280px))}}
+.float{position:absolute;font-size:38px;opacity:.4;animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 3px 3px rgba(0,0,0,.08))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(10deg)}}
+.rainbow{position:absolute;top:-120px;right:-60px;width:300px;height:300px;border-radius:50%;
+  background:conic-gradient(from 225deg,#ff8a8a,#ffd36e,#8ce99a,#74c0fc,#b197fc,#ff8a8a,transparent 0 90deg);
+  -webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%);opacity:.35}
+
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:18px 16px 60px}
+
+/* ===== 顶部 ===== */
+header{
+  background:linear-gradient(135deg,#fff 0%,#fff9ec 100%);border:4px solid #fff;border-radius:28px;
+  box-shadow:var(--shadow);padding:18px 24px;margin-bottom:18px;position:relative;overflow:hidden;
+}
+header::after{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;background:radial-gradient(circle,#ffe08a55,transparent 70%);border-radius:50%}
+h1{font-size:30px;line-height:1.25;letter-spacing:1px}
+h1 .rocket{display:inline-block;animation:bob 3s ease-in-out infinite}
+.sub{color:var(--muted);font-size:14px;margin-top:6px}
+.hdr-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.badge{background:#fff3cd;border:2px solid #ffdf8a;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:bold;color:#8a6100;white-space:nowrap}
+.badge b{font-size:20px;color:#e59400}
+.sound-btn{background:#fff;border:3px solid #e3ecf5;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;box-shadow:0 4px 0 #d7e3ee;transition:.1s}
+.sound-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #d7e3ee}
+
+/* ===== 按钮 ===== */
+.btn{border:none;border-radius:16px;padding:12px 22px;font-size:16px;font-weight:bold;cursor:pointer;
+  font-family:inherit;color:#fff;background:linear-gradient(180deg,#4fc3f7,#2196d3);
+  box-shadow:0 5px 0 #1677a8,0 8px 16px rgba(0,0,0,.12);transition:.12s;user-select:none}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #1677a8}
+.btn.green{background:linear-gradient(180deg,#5ddb90,#28b56a);box-shadow:0 5px 0 #1c8a4f,0 8px 16px rgba(0,0,0,.12)}
+.btn.green:active{box-shadow:0 2px 0 #1c8a4f}
+.btn.orange{background:linear-gradient(180deg,#ffab5e,#ff7a35);box-shadow:0 5px 0 #d45d1f,0 8px 16px rgba(0,0,0,.12)}
+.btn.orange:active{box-shadow:0 2px 0 #d45d1f}
+.btn.purple{background:linear-gradient(180deg,#bb8bff,#8f5ce6);box-shadow:0 5px 0 #693bb8,0 8px 16px rgba(0,0,0,.12)}
+.btn.purple:active{box-shadow:0 2px 0 #693bb8}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 #d8e3ee,0 8px 16px rgba(0,0,0,.08)}
+.btn.ghost:active{box-shadow:0 2px 0 #d8e3ee}
+.btn.sm{padding:9px 15px;font-size:14px;border-radius:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* ===== 单元地图 ===== */
+.unit{background:var(--paper);border-radius:26px;box-shadow:var(--shadow);padding:20px 22px;margin-bottom:20px;border-left:10px solid var(--blue);animation:rise .4s ease both}
+.unit:nth-of-type(2){animation-delay:.06s}.unit:nth-of-type(3){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.unit.u1{border-left-color:var(--blue)}.unit.u2{border-left-color:var(--orange)}.unit.u3{border-left-color:var(--purple)}
+.unit-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.unit-icon{font-size:38px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.12))}
+.unit-name{font-size:22px;font-weight:bold}
+.unit-desc{font-size:13px;color:var(--muted);margin-left:auto}
+.levels{display:flex;flex-wrap:wrap;gap:14px}
+.level{width:110px;height:116px;border-radius:24px;border:3px solid #fff;cursor:pointer;
+  background:linear-gradient(160deg,#e8f7ff,#cdeeff);color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  box-shadow:0 6px 0 rgba(0,0,0,.08),0 10px 18px rgba(0,0,0,.08);transition:.15s;position:relative}
+.level:hover{transform:translateY(-5px) rotate(-3deg)}
+.level:active{transform:translateY(2px)}
+.level .lv-emoji{font-size:34px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+.level .lv-no{font-size:13px;font-weight:bold}
+.level .lv-name{font-size:11px;color:#456;max-width:98px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.level .lv-stars{font-size:14px;letter-spacing:1px;color:#ffb300;height:18px}
+.level.done{background:linear-gradient(160deg,#fff6d8,#ffe6a1);border-color:#ffd86b}
+.level.u2:not(.done){background:linear-gradient(160deg,#fff0e6,#ffdcc4)}
+.level.u3:not(.done){background:linear-gradient(160deg,#f3eaff,#e4d2ff)}
+.level .play-tag{position:absolute;top:6px;right:8px;font-size:13px}
+.level .progress-tag{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);font-size:10px;color:#fff;
+  background:#ff7a35;padding:1px 8px;border-radius:99px;white-space:nowrap;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+
+.tools{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.tip{text-align:center;color:var(--muted);font-size:13px;margin-top:18px;line-height:1.7}
+
+/* ===== 答题页 ===== */
+.play-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border-radius:20px;padding:12px 16px;box-shadow:var(--shadow);margin-bottom:12px}
+.play-title{font-size:18px;font-weight:bold;flex:1;min-width:130px}
+.pill{background:#eef6ff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:bold;white-space:nowrap}
+.pill.combo{background:#fff0e0;color:#e2660a}
+.bar{height:16px;background:#e8eef4;border-radius:99px;overflow:hidden;margin-bottom:14px;box-shadow:inset 0 2px 4px rgba(0,0,0,.06)}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4fc3f7,#7ee787,#ffd45e);border-radius:99px;transition:width .35s}
+
+.card{background:var(--paper);border-radius:26px;box-shadow:var(--shadow);padding:22px 24px;min-height:300px;animation:flipin .3s ease;position:relative}
+@keyframes flipin{from{opacity:0;transform:scale(.97) translateY(10px)}to{opacity:1;transform:none}}
+.guide{position:absolute;top:-22px;right:18px;font-size:44px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.15));animation:bob 4s ease-in-out infinite}
+.kind{display:inline-block;font-size:13px;font-weight:bold;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.kind.choice{background:#e3f2ff;color:#1769aa}
+.kind.judge{background:#e8f8ee;color:#1a8a4d}
+.kind.fill{background:#fff1e3;color:#c1630e}
+.qtext{font-size:20px;line-height:1.75;font-weight:bold;margin-bottom:18px;padding-right:36px}
+.opts{display:grid;gap:11px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+  background:#fff;border:3px solid #e3ecf5;border-radius:16px;padding:13px 15px;
+  font-size:16px;line-height:1.5;font-family:inherit;color:var(--ink);cursor:pointer;transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#f4fbff;transform:translateX(4px)}
+.opt:disabled{cursor:default}
+.opt .key{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#eaf3fb;color:#2477b5;display:grid;place-items:center;font-weight:bold}
+.opt.right{border-color:var(--ok);background:#e9fbf1;animation:pulse .4s}
+.opt.wrong{border-color:var(--no);background:#ffedf0;animation:shake .35s}
+.opt.right .key{background:var(--ok);color:#fff}
+.opt.wrong .key{background:var(--no);color:#fff}
+@keyframes pulse{50%{transform:scale(1.03)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.judge-btns{display:flex;gap:16px;flex-wrap:wrap}
+.judge-btns .opt{flex:1;min-width:160px;justify-content:center;font-size:20px}
+.judge-btns .opt .key{width:auto;height:auto;background:none;color:inherit;font-size:26px}
+.fills{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:18px;line-height:2.2}
+.fill-in{width:130px;border:none;border-bottom:3px solid #f0a04b;background:#fff8ef;border-radius:8px 8px 0 0;
+  padding:6px 10px;font-size:17px;font-family:inherit;color:var(--ink);outline:none;text-align:center}
+.fill-in:focus{background:#fff1dd;border-bottom-color:var(--orange)}
+.fill-in.ok{border-bottom-color:var(--ok);background:#eafbf2}
+.fill-in.no{border-bottom-color:var(--no);background:#ffedf0}
+.fill-hint{font-size:13px;color:var(--muted);margin-top:10px}
+.action-row{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}
+
+/* ===== 反馈 + 原理 ===== */
+.feedback{margin-top:16px;padding:14px 16px;border-radius:16px;font-size:16px;line-height:1.6;animation:rise .25s}
+.feedback.good{background:#e9fbf1;border:2px solid #a6e7c4;color:#17663c}
+.feedback.bad{background:#fff0f2;border:2px solid #ffc2cb;color:#a3283a}
+.feedback .ans{font-weight:bold;color:#c1630e}
+.why-box{margin-top:12px;background:linear-gradient(135deg,#fffbe8,#fff4d6);border:3px solid #ffd772;
+  border-radius:18px;padding:14px 16px;position:relative;animation:whyIn .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes whyIn{from{opacity:0;transform:scale(.9) rotate(-2deg)}to{opacity:1;transform:none}}
+.why-box .why-title{font-size:15px;font-weight:bold;color:#b07a00;margin-bottom:6px}
+.why-box .why-text{font-size:16px;line-height:1.9;color:#5b4a10}
+.why-box .hl{color:var(--hl);font-weight:bold;background:#fff;border-radius:6px;padding:1px 5px;
+  box-shadow:0 2px 0 #ffc2d8;border-bottom:2px solid var(--hl)}
+.cheer{font-size:14px;margin-top:8px}
+/* 填空提示 */
+.hint-box{margin-top:12px;background:linear-gradient(135deg,#eef6ff,#e3f0ff);border:3px dashed #8fc4f5;
+  border-radius:16px;padding:12px 16px;animation:rise .25s}
+.hint-box .hint-title{font-size:14px;font-weight:bold;color:#1769aa;margin-bottom:6px}
+.hint-line{font-size:15px;line-height:1.9;color:#2b5a86;margin:3px 0}
+.hint-line .hl{color:#e2660a;font-weight:bold;background:#fff;border-radius:6px;padding:1px 6px;
+  box-shadow:0 2px 0 #ffd9a8}
+.hint-btn{background:linear-gradient(180deg,#ffe08a,#ffc531);color:#7a5200;border:none;border-radius:14px;
+  padding:11px 18px;font-size:15px;font-weight:bold;cursor:pointer;font-family:inherit;
+  box-shadow:0 5px 0 #d99e00,0 8px 16px rgba(0,0,0,.1);transition:.12s}
+.hint-btn:hover{transform:translateY(-2px)}.hint-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d99e00}
+.hint-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+/* 判断错因 */
+.point-box{margin-top:12px;background:linear-gradient(135deg,#fff0f2,#ffe4e8);border:3px solid #ff9aa8;
+  border-radius:18px;padding:14px 16px;animation:whyIn .35s cubic-bezier(.2,1.4,.4,1)}
+.point-box .point-title{font-size:15px;font-weight:bold;color:#c4243c;margin-bottom:6px}
+.point-box .point-text{font-size:16px;line-height:1.9;color:#8f2334}
+.point-box .hl{color:#c4243c;font-weight:bold;background:#fff;border-radius:6px;padding:1px 5px;
+  box-shadow:0 2px 0 #ffc2cb;border-bottom:2px solid #ff5d6c}
+
+/* ===== 结算 ===== */
+.result{background:#fff;border-radius:28px;box-shadow:var(--shadow);padding:28px 24px;text-align:center;animation:rise .35s}
+.result h2{font-size:30px;margin-bottom:8px}
+.stars-big{font-size:58px;letter-spacing:8px;margin:10px 0;filter:drop-shadow(0 4px 4px rgba(255,180,0,.4));animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.stat{background:#f4f9ff;border-radius:16px;padding:12px 18px;min-width:110px}
+.stat .n{font-size:26px;font-weight:bold;color:#1f7fc1}
+.stat .l{font-size:12px;color:var(--muted)}
+.wrong-box{text-align:left;background:#fff8f2;border:2px dashed #ffcfae;border-radius:18px;padding:16px;margin:16px 0;max-height:240px;overflow:auto}
+.wrong-box h3{font-size:16px;margin-bottom:10px;color:#c1630e}
+.wrong-item{font-size:14px;line-height:1.6;padding:8px 0;border-bottom:1px dashed #ffd9bd}
+.wrong-item:last-child{border-bottom:none}
+
+/* ===== 关卡开场 & 彩带 ===== */
+.intro{position:fixed;inset:0;background:rgba(20,50,80,.55);display:grid;place-items:center;z-index:100;backdrop-filter:blur(4px)}
+.intro-card{background:#fff;border-radius:30px;padding:30px 40px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:pop .5s cubic-bezier(.2,1.4,.4,1);max-width:92vw}
+.intro-card .em{font-size:64px}
+.intro-card h2{font-size:28px;margin:10px 0}
+.intro-card p{color:var(--muted);font-size:15px}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+.hide{display:none!important}
+
+/* ===== 做题记录条 & 做题开关 ===== */
+.record-bar{background:linear-gradient(135deg,#fff6e0,#ffe9c4);border:3px solid #ffd579;border-radius:22px;
+  padding:14px 20px;margin-bottom:18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  animation:rise .35s ease both;font-size:15px}
+.record-bar .rb-txt{flex:1;min-width:180px}
+.record-bar .rb-txt b{color:#c1630e;font-size:17px}
+.switch-card{max-width:520px}
+.switch-card .intro-btns,.intro-card .intro-btns{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.switch-card .intro-btns .btn,.intro-card .intro-btns .btn{width:100%;margin:0}
+.switch-sub{background:#fff8ee;border:2px dashed #ffcf8a;border-radius:18px;padding:14px;margin-top:14px}
+.switch-sub .btn{margin:6px 4px 0}
+.switch-sub .sub-title{color:#c1630e;font-weight:bold;font-size:14px}
+
+@media(max-width:600px){
+  html{-webkit-text-size-adjust:100%}
+  .wrap{padding:12px 10px 48px}
+  header{padding:14px 16px;border-radius:22px}
+  h1{font-size:22px}.sub{font-size:12px}
+  .badge{font-size:13px;padding:6px 12px}
+  .unit{padding:14px 12px;border-radius:20px}
+  .unit-name{font-size:19px}.unit-icon{font-size:30px}
+  .levels{gap:10px}
+  .level{width:92px;height:106px;border-radius:20px}
+  .play-head{padding:10px 12px;gap:8px}
+  .play-title{font-size:15px;min-width:100%}
+  .pill{font-size:12px;padding:6px 10px}
+  .card{padding:16px 14px;border-radius:20px;min-height:260px}
+  .qtext{font-size:18px;line-height:1.65;padding-right:30px}
+  .guide{font-size:32px;right:10px}
+  .opt{font-size:15px;padding:12px;min-height:48px}
+  .judge-btns{gap:10px}
+  .judge-btns .opt{min-width:120px;font-size:18px}
+  .fills{font-size:16px;gap:8px}
+  .fill-in{width:96px;font-size:17px;padding:6px}
+  .btn{padding:11px 16px;font-size:15px}
+  .btn.sm{padding:9px 12px;font-size:13px}
+  .feedback,.why-box,.point-box,.hint-box{padding:12px}
+  .why-box .why-text,.point-box .point-text{font-size:15px}
+  .result{padding:20px 14px}.result h2{font-size:24px}
+  .stat{min-width:92px;padding:10px 12px}
+  .intro-card{padding:24px 18px}.intro-card h2{font-size:23px}
+  .switch-card{padding:20px 16px}
+  .record-bar{padding:12px 14px}
+}
+</style>
+</head>
+<body>
+<div class="sky">
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="rainbow"></div>
+  <div class="float" style="top:12%;right:8%">🎈</div>
+  <div class="float" style="top:40%;right:4%;animation-delay:1.2s">⭐</div>
+  <div class="float" style="top:68%;right:9%;animation-delay:2.4s">🔬</div>
+  <div class="float" style="top:84%;left:3%;animation-delay:.6s">🧪</div>
+</div>
+<div class="wrap" id="app"></div>
+
+<script src="questions.js"></script>
+<script src="why.js"></script>
+<script src="judgepoint.js"></script>
+<script>
+/* ============ 基础 ============ */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const KEY = 'science_game_progress_v2';
+function defaultProg(){return {stars:{},wrong:[],sound:true,record:{lastLevel:null,levels:{}}}}
+function load(){try{const p=JSON.parse(localStorage.getItem(KEY))||{};
+  return {stars:p.stars||{},wrong:p.wrong||[],sound:p.sound!==false,
+    record:(p.record&&p.record.levels)?p.record:{lastLevel:null,levels:{}}};
+}catch(e){return defaultProg()}}
+function save(p){try{localStorage.setItem(KEY,JSON.stringify(p))}catch(e){}}
+let prog = load();
+function norm(s){return String(s).trim()
+  .replace(/[\uFF01-\uFF5E]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))
+  .replace(/[　\s]/g,'').replace(/[，。、；：？！"'‘’“”（）()《》<>]/g,'')
+  .replace(/[～~﹣－—−]/g,'-').toLowerCase()}
+function fillOK(input,key){const a=norm(input);if(!a)return false;
+  return key.split('|').some(k=>{const b=norm(k);if(a===b)return true;return b.length>=2&&a.includes(b)})}
+function fmtHL(raw){return String(raw||'').replace(/\[\[(.+?)\]\]/g,'<span class="hl">$1</span>')}
+function fmtWhy(k){return fmtHL(WHY[k]||'')}
+
+/* ============ 音效 ============ */
+let actx;
+function tone(freqs,dur=.1,type='sine',vol=.13){
+  if(!prog.sound)return;
+  try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const t0=actx.currentTime;
+    freqs.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;
+      o.connect(g);g.connect(actx.destination);const t=t0+i*dur;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);
+      g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.start(t);o.stop(t+dur+.03)});
+  }catch(e){}
+}
+const SFX={
+  click:()=>tone([680],.05,'triangle',.09),
+  back:()=>tone([420,320],.07,'sine',.1),
+  right:()=>tone([660,880,1100],.09,'sine',.14),
+  wrong:()=>tone([300,240],.15,'triangle',.12),
+  start:()=>tone([523,659,784],.1,'square',.08),
+  win:()=>tone([523,659,784,1047,1319],.13,'sine',.14),
+  star:()=>tone([880,1100,1320],.08,'sine',.12),
+};
+function confetti(n=60){const colors=['#ff5d6c','#ffc531','#2fbf71','#37b9f4','#a56bff','#ff8a4c'];
+  for(let i=0;i<n;i++){const d=document.createElement('div');d.className='confetti';
+    d.style.left=Math.random()*100+'vw';d.style.background=colors[i%colors.length];
+    d.style.animationDuration=(1.6+Math.random()*1.4)+'s';d.style.animationDelay=(Math.random()*.4)+'s';
+    d.style.borderRadius=Math.random()>.5?'50%':'2px';document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}}
+const CHEERS=['太棒啦！🎉','答对了，真厉害！⭐','你真是小科学家！🔬','完全正确！👍','好样的，继续冲！🚀','漂亮！💯'];
+
+/* ============ 题库展开 ============ */
+function bankQuestions(bank){const list=[];
+  bank.choice.forEach((c,i)=>list.push({kind:'choice',q:c.q,opts:c.o,ans:c.a,bank:bank.id,idx:'c'+i,label:'选择题 '+(i+1)+'/10'}));
+  bank.judge.forEach((j,i)=>list.push({kind:'judge',q:j.q,ans:j.a,bank:bank.id,idx:'j'+i,label:'判断题 '+(i+1)+'/5'}));
+  bank.fill.forEach((f,i)=>list.push({kind:'fill',q:f.q,ans:f.a,bank:bank.id,idx:'f'+i,label:'填空题 '+(i+1)+'/5'}));
+  return list}
+function answerText(q){if(q.kind==='choice')return 'ABCD'[q.ans]+'. '+q.opts[q.ans];
+  if(q.kind==='judge')return q.ans?'√ 正确':'× 错误';return q.ans.join('、')}
+function qKey(q){return q.bank+'-'+q.idx}
+function totalStars(){return Object.values(prog.stars).reduce((a,b)=>a+b,0)}
+
+/* ============ 做题记录 ============ */
+const QMAP={};BANKS.forEach(b=>bankQuestions(b).forEach(q=>QMAP[qKey(q)]=q));
+function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function savedOrder(i){const r=prog.record.levels[i];
+  if(r&&r.order&&r.order.length===20){const l=r.order.map(k=>QMAP[k]).filter(Boolean);if(l.length===20)return l}return null}
+function freshOrder(i){const list=bankQuestions(BANKS[i]);return shuffleArr(list)}   // 每次重开都重新打乱
+function levelOrder(i){return savedOrder(i)||freshOrder(i)}                          // 接着做用旧顺序，重开用新顺序
+function mkRecord(i,list){prog.record.levels[i]={order:list.map(qKey),pos:0,results:{},firstTry:{},
+  right:0,combo:0,maxCombo:0,wrongKeys:[],t0:Date.now(),finished:false};prog.record.lastLevel=i}
+function hasProgress(i){const r=prog.record.levels[i];
+  return !!(r&&!r.finished&&(r.pos>0||Object.keys(r.results||{}).length>0))}
+function lastProgress(){const i=prog.record.lastLevel;if(i==null)return null;const r=prog.record.levels[i];
+  if(!r||r.finished||!(r.pos>0||Object.keys(r.results||{}).length>0))return null;
+  return {i,pos:r.pos,total:20,stars:prog.stars[i]||0}}
+function clearProgress(i){delete prog.record.levels[i];if(prog.record.lastLevel===i)prog.record.lastLevel=null;save(prog)}
+function clearAllRestart(){prog.record={lastLevel:null,levels:{}};prog.stars={};prog.wrong=[];save(prog);home()}
+function saveRec(){if(!S||S.mode!=='level')return;const r=prog.record.levels[S.i]||{};
+  r.order=S.list.map(qKey);r.pos=S.cur;r.results=S.results;r.firstTry=S.firstTry;
+  r.right=S.right;r.combo=S.combo;r.maxCombo=S.maxCombo;r.wrongKeys=S.wrongKeys;r.hints=S.hints||{};
+  r.t0=S.t0;r.finished=!!r.finished;prog.record.lastLevel=S.i;prog.record.levels[S.i]=r;save(prog)}
+function resumeLevel(i){const list=levelOrder(i);if(!list.length)return false;const r=prog.record.levels[i];
+  S={mode:'level',i,title:`第 ${BANKS[i].id} 关 · ${BANKS[i].title}`,list,
+    cur:Math.min(r.pos||0,list.length-1),results:r.results||{},firstTry:r.firstTry||{},right:r.right||0,
+    combo:r.combo||0,maxCombo:r.maxCombo||0,wrongKeys:r.wrongKeys||[],hints:r.hints||{},t0:r.t0||Date.now()};
+  S.right=Object.values(S.results).filter(x=>x.ok).length;render();return true}
+function freshLevel(i){const list=freshOrder(i);mkRecord(i,list);save(prog);
+  start({mode:'level',i,title:`第 ${BANKS[i].id} 关 · ${BANKS[i].title}`,list})}
+
+/* ============ 首页 ============ */
+let S=null;
+function soundBtn(){return `<button class="sound-btn" id="snd" title="开关音效">${prog.sound?'🔊':'🔇'}</button>`}
+function home(){S=null;
+  let html=`<header><div class="hdr-row"><div>
+      <h1><span class="rocket">🚀</span> 科学闯关大冒险</h1>
+      <div class="sub">四年级上册科学 · 教科版 · 空气 / 呼吸与消化 / 声音 · 300 题等你来挑战！</div>
+    </div><div style="display:flex;gap:12px;align-items:center">
+      <div class="badge">⭐ 已收集 <b>${totalStars()}</b> / 45 颗星</div>${soundBtn()}
+    </div></div></header>`;
+  const lp=lastProgress();
+  if(lp){const b=BANKS[lp.i];
+    html+=`<div class="record-bar"><span class="rb-txt">📋 <b>做题记录</b>：第 ${b.id} 关「${b.title}」做到第 ${lp.pos+1}/20 题</span>
+      <button class="btn green sm" id="barResume">▶️ 接着做</button>
+      <button class="btn ghost sm" id="barSwitch">🔄 做题开关</button></div>`}
+  UNITS.forEach((u,ui)=>{
+    const start=ui===0?0:ui===1?6:10,end=ui===0?6:ui===1?10:15;let dots='';
+    for(let i=start;i<end;i++){const b=BANKS[i],st=prog.stars[i]||0,hp=hasProgress(i);
+      dots+=`<div class="level u${ui+1} ${st?'done':''}" data-i="${i}" title="${b.title}">
+        <span class="play-tag">${hp?'📌':st?'✅':'▶️'}</span>
+        <span class="lv-emoji">${b.icon}</span><span class="lv-no">第 ${b.id} 关</span>
+        <span class="lv-name">${b.title}</span>
+        <span class="lv-stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span>
+        ${hp?`<span class="progress-tag">做到${(prog.record.levels[i].pos||0)+1}/20</span>`:''}</div>`}
+    html+=`<section class="unit u${ui+1}"><div class="unit-head">
+        <span class="unit-icon">${u.icon}</span><span class="unit-name">${u.name}</span>
+        <span class="unit-desc">${end-start} 关 · 每关 20 题 · 任意选关</span>
+      </div><div class="levels">${dots}</div></section>`});
+  html+=`<div class="tools">
+      <button class="btn purple" id="switchBtn">🔄 做题开关（重开 / 接着做）</button>
+      <button class="btn purple" id="freeBtn">🎲 随机挑战 20 题</button>
+      <button class="btn orange" id="wrongBtn">📕 我的错题本 (${prog.wrong.length})</button>
+      <button class="btn ghost sm" id="resetBtn">🗑️ 清空全部进度</button>
+    </div>
+    <div class="tip">玩法：任选一关开始，每关 20 题（10 选择 + 5 判断 + 5 填空）。<br>
+    💡 答对才会进入下一题，答对后还能看到科学原理哦！星级按"一次答对"的题数评定。<br>
+    📌 做题进度会自动保存，下次打开可以「接着做」；重新开始会打乱题目顺序。</div>`;
+  app.innerHTML=html;
+  bindSound();
+  const r= $('#barResume');if(r)r.onclick=()=>{SFX.click();resumeLevel(prog.record.lastLevel)};
+  const bs=$('#barSwitch');if(bs)bs.onclick=()=>{SFX.click();showSwitch()};
+  $('#switchBtn').onclick=()=>{SFX.click();showSwitch()};
+  app.querySelectorAll('.level').forEach(el=>el.onclick=()=>{SFX.click();showIntro(+el.dataset.i)});
+  $('#freeBtn').onclick=()=>{SFX.click();const pool=[];BANKS.forEach(b=>bankQuestions(b).forEach(q=>pool.push(q)));
+    pool.sort(()=>Math.random()-.5);start({mode:'free',title:'🎲 随机挑战',list:pool.slice(0,20)})};
+  $('#wrongBtn').onclick=()=>{SFX.click();if(!prog.wrong.length){alert('太棒了，你还没有错题！🎉');return}
+    const pool=[];BANKS.forEach(b=>bankQuestions(b).forEach(q=>{if(prog.wrong.includes(qKey(q)))pool.push(q)}));
+    shuffleArr(pool);   // 进入错题本也打乱顺序，重新做
+    start({mode:'wrong',title:'📕 错题重练',list:pool})};
+  $('#resetBtn').onclick=()=>{SFX.click();if(confirm('确定要清空所有闯关进度、做题记录和错题吗？')){prog={stars:{},wrong:[],sound:prog.sound,record:{lastLevel:null,levels:{}}};save(prog);home()}};
+}
+
+/* ============ 做题开关（每次打开弹出） ============ */
+let switchShown=false;
+function showSwitch(force){
+  const lp=lastProgress();
+  const o=document.createElement('div');o.className='intro';o.id='switchModal';
+  let body='';
+  if(lp){const b=BANKS[lp.i];
+    body=`<p>检测到上次记录：<b style="color:#c1630e">第 ${b.id} 关「${b.title}」第 ${lp.pos+1}/20 题</b><br>
+      <span style="font-size:13px;color:#888">选「从上一次开始」将直接进入上次做到的第 ${lp.pos+1} 题</span></p>
+      <div class="intro-btns">
+        <button class="btn green" id="swContinue">▶️ 从上一次开始（直接进入第 ${lp.pos+1} 题）</button>
+        <button class="btn orange" id="swRestart">🔄 重新开始</button>
+      </div>
+      <div class="switch-sub hide" id="restartSub">
+        <div class="sub-title">选择重新开始的范围（题目顺序都会打乱 🔀）</div>
+        <button class="btn purple" id="swAll">🌍 全部重新开始</button>
+        <button class="btn purple" id="swOne">📍 只重开第 ${b.id} 关</button>
+        <button class="btn ghost sm" id="swCancel">返回</button>
+      </div>
+      <div style="text-align:center;margin-top:16px"><button class="btn ghost sm" id="swMap">🗺️ 换个关卡（进入地图任选）</button></div>`;
+  }else{
+    body=`<p>还没有做题记录，选一个方式开始吧！</p>
+      <div class="intro-btns">
+        <button class="btn green" id="swMap">▶️ 开始闯关（进入关卡地图任选）</button>
+        <button class="btn orange" id="swRestart">🔄 重新开始（打乱题目）</button>
+      </div>
+      <div class="switch-sub hide" id="restartSub">
+        <div class="sub-title">确定要重新开始吗？题目顺序会打乱 🔀</div>
+        <button class="btn purple" id="swAll">🌍 确定，全部重新开始</button>
+        <button class="btn ghost sm" id="swCancel">返回</button>
+      </div>`;
+  }
+  o.innerHTML=`<div class="intro-card switch-card"><div class="em">📋</div><h2>做题开关</h2>${body}</div>`;
+  document.body.appendChild(o);
+  const close=()=>{o.remove()};
+  const cont=o.querySelector('#swContinue');if(cont)cont.onclick=()=>{SFX.click();close();resumeLevel(lp.i)};
+  const mapBtn=o.querySelector('#swMap');if(mapBtn)mapBtn.onclick=()=>{SFX.back();close()};
+  const rst=o.querySelector('#swRestart');if(rst)rst.onclick=()=>{SFX.click();o.querySelector('#restartSub').classList.remove('hide')};
+  const all=o.querySelector('#swAll');if(all)all.onclick=()=>{SFX.click();close();
+    if(confirm('确定全部重新开始？所有关卡记录、星星、错题都会清空，题目顺序将打乱！'))clearAllRestart();else showSwitch(true)};
+  const one=o.querySelector('#swOne');if(one)one.onclick=()=>{SFX.click();close();
+    if(confirm(`确定只重开第 ${BANKS[lp.i].id} 关？该关记录清空，题目顺序打乱！`)){clearProgress(lp.i);freshLevel(lp.i)}else showSwitch(true)};
+  const cancel=o.querySelector('#swCancel');if(cancel)cancel.onclick=()=>{SFX.back();o.querySelector('#restartSub').classList.add('hide')};
+}
+function bindSound(){const el=$('#snd');if(el)el.onclick=()=>{prog.sound=!prog.sound;save(prog);SFX.click();el.textContent=prog.sound?'🔊':'🔇'}}
+
+/* ============ 关卡开场 ============ */
+function showIntro(i){const b=BANKS[i];SFX.start();
+  const hp=hasProgress(i);
+  const o=document.createElement('div');o.className='intro';
+  o.innerHTML=`<div class="intro-card"><div class="em">${b.icon}</div>
+    <h2>第 ${b.id} 关 · ${b.title}</h2>
+    <p>${UNITS[b.unit].name} ｜ 10 道选择 + 5 道判断 + 5 道填空</p>
+    ${hp?`<p style="margin:14px 0 6px;color:#c1630e;font-weight:bold">📌 这一关做到第 ${(prog.record.levels[i].pos||0)+1}/20 题了</p>
+      <div class="intro-btns">
+        <button class="btn green" id="go">▶️ 接着做</button>
+        <button class="btn orange" id="restartOne">🔄 重新开始这一关（题目打乱）</button>
+        <button class="btn ghost sm" id="back">← 返回上一级</button>
+      </div>`:
+      `<p style="margin:14px 0 20px">准备好了吗？出发！🚀</p>
+      <div class="intro-btns">
+        <button class="btn green" id="go">开始闯关</button>
+        <button class="btn ghost sm" id="back">← 返回上一级</button>
+      </div>`}</div>`;
+  document.body.appendChild(o);
+  o.querySelector('#go').onclick=()=>{o.remove();SFX.click();hp?resumeLevel(i):freshLevel(i)};
+  const ro=o.querySelector('#restartOne');if(ro)ro.onclick=()=>{o.remove();SFX.click();
+    if(confirm(`确定重新开始第 ${b.id} 关吗？题目顺序会打乱！`)){clearProgress(i);freshLevel(i)}else showIntro(i)};
+  o.querySelector('#back').onclick=()=>{o.remove();SFX.back();home()};
+}
+
+/* ============ 答题 ============ */
+function start(cfg){
+  S={...cfg,cur:0,results:{},firstTry:{},right:0,combo:0,maxCombo:0,wrongKeys:[],cleared:0,hints:{},t0:Date.now()};saveRec();render();
+}
+function renderHint(q){
+  const area=$('#hintArea');if(!area)return;
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const lines=q.ans.map((a,i)=>`<div class="hint-line">✏️ 第 ${i+1} 空答案：<span class="hl">${esc(a.split('|')[0])}</span></div>`).join('');
+  area.innerHTML=`<div class="hint-box"><div class="hint-title">📖 参考答案（照着填就可以啦）</div>${lines}</div>`;
+  const hb=$('#hintBtn');if(hb){hb.disabled=true;hb.textContent='📖 答案已显示'}
+}
+function render(){
+  if(S.cur>=S.list.length)return finish();
+  saveRec();
+  const q=S.list[S.cur],pct=(S.cur/S.list.length*100),done=!!S.results[S.cur];
+  let body='';
+  if(q.kind==='choice'){
+    body=`<div class="opts">${q.opts.map((o,i)=>`<button class="opt ${done&&i===S.results[S.cur].pick?'right':''}" data-i="${i}" ${done?'disabled':''}>
+      <span class="key">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}</div>`;
+  }else if(q.kind==='judge'){
+    body=`<div class="judge-btns">
+      <button class="opt ${done&&S.results[S.cur].pick===1?'right':''}" data-i="1" ${done?'disabled':''}><span class="key">✅</span><span>正确 √</span></button>
+      <button class="opt ${done&&S.results[S.cur].pick===0?'right':''}" data-i="0" ${done?'disabled':''}><span class="key">❌</span><span>错误 ×</span></button>
+    </div>`;
+  }else{
+    const parts=q.q.split('____');let f='';
+    parts.forEach((p,i)=>{const v=done&&S.results[S.cur].vals?S.results[S.cur].vals[i]:'';
+      f+=p;if(i<parts.length-1)f+=`<input class="fill-in ${done?(S.results[S.cur].ok?'ok':'no'):''}" data-k="${q.ans[i]}" value="${v}" ${done?'disabled':''}>`});
+    body=`<div class="fills">${f}</div><div class="fill-hint">✏️ 在横线上填写答案，写完点「提交答案」</div>
+      <div class="action-row">${done?'':`<button class="btn orange" id="submitFill">提交答案 ✔</button>
+        <button class="hint-btn" id="hintBtn">💡 我不会，看答案</button>`}</div>
+      <div id="hintArea"></div>`;
+    // hintBtn 不存在时 renderHint 对按钮做空判断，此处保证已答对题仍能显示历史提示
+  }
+  app.innerHTML=`
+    <div class="play-head">
+      <button class="btn ghost sm" id="toMap">🗺️ 返回上一级</button>
+      <button class="btn ghost sm" id="prev" ${S.cur===0?'disabled':''}>↩ 上一题</button>
+      <span class="play-title">${S.title}</span>
+      <span class="pill">第 ${S.cur+1}/${S.list.length} 题</span>
+      <span class="pill">✅ ${S.right}</span>
+      <span class="pill combo">🔥 ${S.combo} 连击</span>
+      ${soundBtn()}
+    </div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="card">
+      <div class="guide">🦉</div>
+      <span class="kind ${q.kind}">${q.label}</span>
+      <div class="qtext">${q.kind==='fill'?q.q.replace(/____/g,'（　　）'):q.q}</div>
+      ${body}<div id="fb"></div>
+    </div>`;
+  bindSound();
+  $('#toMap').onclick=()=>{SFX.back();if(confirm('返回上一级地图？当前进度会自动保存，下次可以接着做。'))home()};
+  $('#prev').onclick=()=>{SFX.back();if(S.cur>0){S.cur--;S.right=Object.values(S.results).filter(r=>r.ok).length;S.combo=0;render()}};
+  // 恢复已给出的提示（答对后返回上一题也能看到）
+  if(q.kind==='fill'&&S.hints&&S.hints[S.cur])renderHint(q);
+  if(done){showAnswerFeedback(q,S.results[S.cur])}
+  else if(q.kind==='fill'){
+    $('#submitFill').onclick=()=>submitFill(q);
+    const hb=$('#hintBtn');
+    if(hb)hb.onclick=()=>{SFX.click();S.hints=S.hints||{};S.hints[S.cur]=1;renderHint(q)}
+    app.querySelectorAll('.fill-in').forEach(inp=>inp.onkeydown=e=>{if(e.key==='Enter')$('#submitFill').click()});
+  }else{app.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>check(+btn.dataset.i,q))}
+}
+function markRight(q,r){
+  S.results[S.cur]=r;S.right=Object.values(S.results).filter(x=>x.ok).length;
+  const k=qKey(q);
+  // 重新做对了：从错题本移除（已掌握）
+  if(prog.wrong.includes(k)){prog.wrong=prog.wrong.filter(x=>x!==k);save(prog)}
+  // 若在错题重练中，记录"本来是错题、这次做对了"
+  if(S.mode==='wrong')S.cleared=(S.cleared||0)+1;
+}
+function markWrong(q){
+  const k=qKey(q);
+  if(!S.wrongKeys.includes(k))S.wrongKeys.push(k);   // 本次会话错题
+  if(!prog.wrong.includes(k)){prog.wrong.push(k);save(prog)}  // 长期错题本
+}
+function check(pick,q){
+  if(S.results[S.cur])return;
+  const ok=q.kind==='judge'?(pick===1)===q.ans:pick===q.ans;
+  if(ok){SFX.right();S.combo++;S.maxCombo=Math.max(S.maxCombo,S.combo);
+    if(S.combo>=3)confetti(24);
+    app.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if((+b.dataset.i)===q.ans)b.classList.add('right')});
+    const r={pick,ok:true};if(S.firstTry[S.cur]===undefined)S.firstTry[S.cur]=true;markRight(q,r);
+    showAnswerFeedback(q,r);
+  }else{SFX.wrong();S.combo=0;
+    if(S.firstTry[S.cur]===undefined)S.firstTry[S.cur]=false;
+    markWrong(q);
+    app.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;if(i===pick)b.classList.add('wrong')});
+    setTimeout(()=>app.querySelectorAll('.opt.wrong').forEach(b=>b.classList.remove('wrong')),550);
+    showWrongFeedback();
+  }
+  $('.pill.combo').textContent='🔥 '+S.combo+' 连击';
+  $('.play-head .pill:nth-of-type(2)').textContent='✅ '+S.right;
+}
+function submitFill(q){
+  const inputs=[...app.querySelectorAll('.fill-in')];
+  if(inputs.some(x=>!x.value.trim())){alert('还有空没有填哦～');return}
+  const okList=inputs.map(inp=>fillOK(inp.value,inp.dataset.k));const all=okList.every(Boolean);
+  if(all){SFX.right();S.combo++;S.maxCombo=Math.max(S.maxCombo,S.combo);if(S.combo>=3)confetti(24);
+    inputs.forEach(inp=>{inp.classList.add('ok');inp.disabled=true});
+    const r={ok:true,vals:inputs.map(x=>x.value)};if(S.firstTry[S.cur]===undefined)S.firstTry[S.cur]=true;markRight(q,r);
+    showAnswerFeedback(q,r);
+  }else{SFX.wrong();S.combo=0;
+    if(S.firstTry[S.cur]===undefined)S.firstTry[S.cur]=false;
+    markWrong(q);
+    inputs.forEach((inp,i)=>inp.classList.add(okList[i]?'ok':'no'));
+    setTimeout(()=>inputs.forEach(inp=>inp.classList.remove('no')),700);
+    showWrongFeedback();
+  }
+  $('.pill.combo').textContent='🔥 '+S.combo+' 连击';
+  $('.play-head .pill:nth-of-type(2)').textContent='✅ '+S.right;
+}
+function showWrongFeedback(){
+  $('#fb').innerHTML=`<div class="feedback bad">
+    <div>🤔 还差一点点，再想一想～</div>
+    <div class="cheer">别着急，选对之后才能进入下一题，还会送你一段科学原理哦！💡</div>
+  </div>`;
+}
+function showAnswerFeedback(q,r){
+  const cheer=CHEERS[Math.floor(Math.random()*CHEERS.length)];
+  const last=S.cur===S.list.length-1;
+  const key=qKey(q);
+  const point=(q.kind==='judge'&&q.ans===false)?(JUDGE_POINT[key]||''):'';
+  $('#fb').innerHTML=`<div class="feedback good">
+      <div>🎉 回答正确！${cheer}</div>
+      <div>正确答案：<span class="ans">${answerText(q)}</span></div>
+    </div>
+    ${point?`<div class="point-box">
+      <div class="point-title">❌ 这句话错在哪里？</div>
+      <div class="point-text">${fmtHL(point)}</div>
+    </div>`:''}
+    <div class="why-box">
+      <div class="why-title">💡 科学原理 · 记住它会更厉害</div>
+      <div class="why-text">${fmtWhy(key)}</div>
+    </div>
+    <div class="action-row"><button class="btn green" id="next">${last?'查看闯关结果 🏆':'下一题 →'}</button></div>`;
+  $('#next').onclick=()=>{SFX.click();S.cur++;render()};
+}
+
+/* ============ 结算 ============ */
+function finish(){
+  const perfect=Object.values(S.firstTry).filter(Boolean).length;
+  const rate=perfect/S.list.length;
+  const stars=rate===1?3:rate>=.7?2:1;
+  if(S.mode==='level'){prog.stars[S.i]=Math.max(prog.stars[S.i]||0,stars);
+    if(prog.record.levels[S.i])prog.record.levels[S.i].finished=true;save(prog)}
+  if(stars>=2){confetti(100);SFX.win()}
+  const sec=Math.round((Date.now()-S.t0)/1000);
+  const wrongQs=S.list.filter(q=>S.wrongKeys.includes(qKey(q)));
+  const isWrongMode=S.mode==='wrong';
+  const title=isWrongMode?'📕 错题重练完成！':stars===3?'🏆 完美通关！':stars===2?'🎉 闯关成功！':'💪 成功到达终点！';
+  let html=`<div class="result"><h2>${title}</h2>`;
+  if(isWrongMode){
+    html+=`<div style="color:#2fbf71;font-size:16px;margin:6px 0 12px">🎯 本次从错题本掌握了 <b>${S.cleared||0}</b> 道题，错题本还剩 <b>${prog.wrong.length}</b> 道</div>`;
+  }
+  html+=`
+    <div class="stars-big">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+    <div style="color:var(--muted);font-size:14px">全部 ${S.list.length} 题答对 · 其中 ${perfect} 题一次答对</div>
+    <div class="stats">
+      <div class="stat"><div class="n">${S.right}/${S.list.length}</div><div class="l">答对题数</div></div>
+      <div class="stat"><div class="n">${perfect}</div><div class="l">一次答对</div></div>
+      <div class="stat"><div class="n">🔥${S.maxCombo}</div><div class="l">最高连击</div></div>
+      <div class="stat"><div class="n">${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</div><div class="l">用时</div></div>
+    </div>`;
+  if(wrongQs.length){html+=`<div class="wrong-box"><h3>📌 曾经答错的题（现在都掌握啦！）</h3>
+    ${wrongQs.map(q=>`<div class="wrong-item">${q.q}<br><span style="color:#2fbf71">✔ 正确答案：${answerText(q)}</span>
+      <div style="color:#b07a00;font-size:13px;margin-top:4px">${fmtWhy(qKey(q))}</div></div>`).join('')}</div>`}
+  else{html+=`<div style="color:#2fbf71;font-size:17px;margin:14px 0">✨ 全部一次答对，一道错都没有，太厉害啦！</div>`}
+  const nextI=S.mode==='level'?S.i+1:-1;
+  html+=`<div class="tools">
+    ${nextI<15&&nextI>0?'<button class="btn green" id="nextLv">下一关 →</button>':''}
+    ${nextI===15?'<button class="btn green" id="nextLv">🎓 全部通关啦！</button>':''}
+    <button class="btn orange" id="again">🔁 再玩一次（题目打乱）</button>
+    <button class="btn ghost" id="prevQ">↩ 返回上一题</button>
+    <button class="btn ghost" id="map">🗺️ 返回上一级</button></div></div>`;
+  app.innerHTML=html;
+  const nl=$('#nextLv');if(nl)nl.onclick=()=>{SFX.click();if(nextI<15)showIntro(nextI);else{confetti(120);home()}};
+  $('#again').onclick=()=>{SFX.click();
+    if(S.mode==='level'){clearProgress(S.i);freshLevel(S.i)}
+    else if(S.mode==='wrong'){
+      const pool=[];BANKS.forEach(b=>bankQuestions(b).forEach(q=>{if(prog.wrong.includes(qKey(q)))pool.push(q)}));
+      if(!pool.length){home();alert('错题全部掌握啦，错题本空空如也！🎉');return}
+      shuffleArr(pool);start({mode:'wrong',title:'📕 错题重练',list:pool});
+    }else{const pool=[];BANKS.forEach(b=>bankQuestions(b).forEach(q=>pool.push(q)));shuffleArr(pool);
+      start({mode:S.mode,title:S.title,list:pool.slice(0,20)})}};
+  $('#prevQ').onclick=()=>{SFX.back();S.cur=S.list.length-1;S.right=Object.values(S.results).filter(r=>r.ok).length;S.combo=0;render()};
+  $('#map').onclick=()=>{SFX.back();home()};
+}
+home();
+showSwitch();   // 每次打开都先弹出做题开关
+</script>
+</body>
+</html>
